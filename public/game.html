@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Memory Match</title>
+  <link rel="stylesheet" href="/game-styles.css" />
+</head>
+<body>
+
+  <!-- ===== DIFFICULTY SELECTION SCREEN ===== -->
+  <div id="screen-difficulty" class="screen active">
+    <div class="difficulty-container">
+
+      <!-- Back to landing -->
+      <button class="btn-back-landing" id="btn-back-landing" onclick="window.parent.history.back()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+
+      <div class="logo">
+        <div class="logo-cards">
+          <div class="logo-card logo-card--1"></div>
+          <div class="logo-card logo-card--2"></div>
+          <div class="logo-card logo-card--3"></div>
+        </div>
+        <h1 class="title">Memory<br>Match</h1>
+      </div>
+      <p class="subtitle">Flip cards to find matching pairs</p>
+
+      <div class="difficulty-buttons">
+        <button class="btn-difficulty" data-level="easy">
+          <span class="btn-icon">🌱</span>
+          <span class="btn-label">Easy</span>
+          <span class="btn-desc">4 pairs · 3 min</span>
+        </button>
+        <button class="btn-difficulty" data-level="medium">
+          <span class="btn-icon">🔥</span>
+          <span class="btn-label">Medium</span>
+          <span class="btn-desc">6 pairs · 4 min</span>
+        </button>
+        <button class="btn-difficulty" data-level="hard">
+          <span class="btn-icon">⚡</span>
+          <span class="btn-label">Hard</span>
+          <span class="btn-desc">8 pairs · 5 min</span>
+        </button>
+      </div>
+
+      <!-- Footer branding -->
+      <footer class="game-footer" style="margin-top: auto; padding-top: 24px;">
+        <img src="/images/ieti-logo.png" alt="IETI" class="footer-logo" />
+        <span class="footer-text">IETI — College of Science and Technology, Inc.</span>
+      </footer>
+
+    </div>
+  </div>
+ 
+  <!-- ===== GAME SCREEN ===== -->
+  <div id="screen-game" class="screen">
+
+    <!-- Header / HUD -->
+    <header class="hud">
+      <button id="btn-back" class="hud-btn" aria-label="Back to menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+
+      <div class="hud-stats">
+        <div class="stat" id="stat-timer">
+          <span class="stat-icon">⏱</span>
+          <span class="stat-value" id="timer-display">0:00</span>
+        </div>
+        <div class="stat" id="stat-moves">
+          <span class="stat-icon">👆</span>
+          <span class="stat-value" id="moves-display">0</span>
+        </div>
+        <div class="stat" id="stat-pairs">
+          <span class="stat-icon">✨</span>
+          <span class="stat-value" id="pairs-display">0/0</span>
+        </div>
+      </div>
+
+      <button id="btn-restart" class="hud-btn" aria-label="Restart game">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"/>
+          <path d="M3.51 15a9 9 0 1 0 .49-4.95"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Difficulty badge -->
+    <div class="level-badge-wrap">
+      <span class="level-badge" id="level-badge">Easy</span>
+    </div>
+
+    <!-- Card grid -->
+    <main class="board-wrapper">
+      <div id="card-grid" class="card-grid"></div>
+    </main>
+
+    <!-- Footer branding -->
+    <footer class="game-footer">
+      <img src="/images/ieti-logo.png" alt="IETI" class="footer-logo" />
+      <span class="footer-text">IETI — College of Science and Technology, Inc.</span>
+    </footer>
+
+  </div>
+
+  <!-- ===== WIN SCREEN ===== -->
+  <div id="screen-win" class="screen">
+    <div class="win-container">
+      <div class="win-confetti" id="confetti-container"></div>
+
+      <div class="win-emoji">🎉</div>
+      <h2 class="win-title">You Won!</h2>
+      <p class="win-subtitle" id="win-level-label">Easy Mode</p>
+
+      <div class="win-stats">
+        <div class="win-stat">
+          <span class="win-stat-label">Time</span>
+          <span class="win-stat-value" id="win-time">0:00</span>
+        </div>
+        <div class="win-stat">
+          <span class="win-stat-label">Moves</span>
+          <span class="win-stat-value" id="win-moves">0</span>
+        </div>
+        <div class="win-stat">
+          <span class="win-stat-label">Score</span>
+          <span class="win-stat-value" id="win-score">0</span>
+        </div>
+      </div>
+
+      <div class="win-star-rating" id="win-stars">
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+      </div>
+
+      <div class="win-actions">
+        <button class="btn-win btn-win--primary" id="btn-play-again">Play Again</button>
+        <button class="btn-win btn-win--secondary" id="btn-change-level">Change Level</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LOSE SCREEN ===== -->
+  <div id="screen-lose" class="screen">
+    <div class="win-container">
+      <div class="win-emoji">⏰</div>
+      <h2 class="win-title lose-title">Time's Up!</h2>
+      <p class="win-subtitle" id="lose-level-label">Easy Mode</p>
+
+      <div class="win-stats">
+        <div class="win-stat">
+          <span class="win-stat-label">Pairs Found</span>
+          <span class="win-stat-value" id="lose-pairs">0/0</span>
+        </div>
+      </div>
+
+      <div class="win-actions">
+        <button class="btn-win btn-win--primary" id="btn-try-again">Try Again</button>
+        <button class="btn-win btn-win--secondary" id="btn-lose-change-level">Change Level</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/game.js"></script>
+</body>
+</html>
